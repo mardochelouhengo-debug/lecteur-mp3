@@ -4,11 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LECTEUR MP3</title>
-    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Mon lecteur MP3</h1>
-    <p>Bienvenue dans mon lecteur musical numérique.</p>
-    <script src="Js/script.js"></script>
+    <main class="ipod">
+        <!--ECRAN DU LECTEUR-->
+        <section class="screen">
+            <h1>LECTEUR MP3</h1>
+
+            <div class="album-cover">
+                <p>Album cover</p>
+            </div>
+            <div class="music-info">
+                <h2>Nom de la chanson</h2>
+                <h2>Nom de l'artiste</h2>
+            </div>
+        </section>
+
+        <!--MOLETTE DE NAVIGATION-->
+        <section class="wheel">
+            <button class="menu">Menu</button>
+            <button class="previous">⏮</button>
+            <button class="play">▶</button>
+            <button class="next">⏭</button>
+            <div class="center-button"></div>
+        </section>
+    </main>
+        <script src="js/script.js"></script>
+
 </body>
 </html>
