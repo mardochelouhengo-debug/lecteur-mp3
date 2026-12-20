@@ -73,3 +73,117 @@ body {
     font-size: 12px;
     margin-top: 5px;
 }
+
+/* MOLETTE DE NAVIGATION */
+
+.wheel {
+    width: 220px;
+    height: 220px;
+
+    background: linear-gradient(145deg, #eeeeee, #cccccc);
+
+    border-radius: 50%;
+
+    margin: 25px auto;
+
+    position: relative;
+
+    box-shadow: 3px 4px 8px #888;
+}
+
+/* STYLE GENERAL DES BOUTONS */
+
+.wheel button {
+    position: absolute;
+
+    border: none;
+
+    background: transparent;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* BOUTON MENU */
+
+.menu {
+    top: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+/* BOUTON PRECEDENT */
+
+.previous {
+    left: 20px;
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+/* BOUTON SUIVANT */
+
+.next {
+    right: 20px;
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+/* BOUTON LECTURE */
+
+.play {
+    bottom: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+/* BOUTON CENTRAL */
+
+.center-button {
+    width: 75px;
+    height: 75px;
+
+    background: linear-gradient(145deg, #dddddd, #aaaaaa);
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    box-shadow: inset 2px 2px 5px #888;
+}
+
+/* INTERACTIONS DES BOUTONS */
+
+.wheel button {
+    transition: 0.2s ease;
+    font-size: 17px;
+}
+
+/* EFFET AU SURVOL */
+
+.wheel button:hover {
+    color: #777;
+    transform: scale(1.2);
+}
+
+/* EFFET LORSQU'ON CLIQUE */
+
+.wheel button:active {
+    transform: scale(0.9);
+    color: #222;
+}
+
+/* CURSEUR */
+
+.wheel button {
+    cursor: pointer;
+}
