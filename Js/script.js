@@ -10,13 +10,15 @@ const playlist = [
     {
         title: "Ma première chanson",
         artist: "Artiste test",
-        file: "assets/music/test.mp3.m4a"
+        file: "assets/music/test.mp3.m4a",
+         cover: "assets/images/cover1.jpg.jfif"
     },
 
     {
     title: "Ma deuxième chanson",
     artist: "Artiste test 2",
-    file: "assets/music/test2.mp3.m4a"
+    file: "assets/music/test2.mp3.m4a",
+     cover: "assets/images/cover2.jpg.jfif"
 }
 ];
 
@@ -111,9 +113,11 @@ previousButton.addEventListener("click", previousMusic);
 
 const songTitle = document.querySelector("#song-title");
 const songArtist = document.querySelector("#song-artist");
+const coverImage = document.querySelector("#cover-image");
 
 function updateSongInfo() {
     songTitle.textContent = playlist[currentSong].title;
     songArtist.textContent = playlist[currentSong].artist;
+    coverImage.src = playlist[currentSong].cover;
 }
 updateSongInfo();

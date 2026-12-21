@@ -187,3 +187,12 @@ body {
 .wheel button {
     cursor: pointer;
 }
+
+/* AFFICHAGE DE LA POCHETTE */
+
+.album-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
