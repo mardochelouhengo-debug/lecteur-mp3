@@ -1,30 +1,119 @@
-// 1. Récupérer le bouton PLAY
+// 1. Récupérer les boutons HTML
+
 const playButton = document.querySelector(".play");
+const nextButton = document.querySelector(".next");
+const previousButton = document.querySelector(".previous");
 
-// 2. Créer notre lecteur audio
-const musique = new Audio("assets/music/test.mp3.m4a");
+// 2. Créer notre bibliothèque musicale
 
-// 3. Définir l'état initial
-let isPlaying = false;
+const playlist = [
+    {
+        title: "Ma première chanson",
+        artist: "Artiste test",
+        file: "assets/music/test.mp3.m4a"
+    },
 
-// 4. Ajouter un événement au bouton
+    {
+    title: "Ma deuxième chanson",
+    artist: "Artiste test 2",
+    file: "assets/music/test2.mp3.m4a"
+}
+];
+
+// 3. Définir la chanson actuelle
+
+let currentSong = 0;
+
+// 4. Créer notre lecteur audio
+
+const musique = new Audio(playlist[currentSong].file);
+
+// 5. Fonction pour lire la musique
+
+function playMusic() {
+
+    musique.play();
+
+    playButton.textContent = "⏸";
+
+}
+
+// 6. Fonction pour mettre en pause
+
+function pauseMusic() {
+
+    musique.pause();
+
+    playButton.textContent = "▶";
+
+}
+
+// 7. Bouton PLAY / PAUSE
+
 playButton.addEventListener("click", function() {
 
-    if (isPlaying === false) {
+    if (musique.paused) {
 
-        musique.play();
-
-        playButton.textContent = "⏸";
-
-        isPlaying = true;
+        playMusic();
 
     } else {
 
-        musique.pause();
+        pauseMusic();
 
-        playButton.textContent = "▶";
-
-        isPlaying = false;
     }
 
 });
+
+// 8. Fonction chanson suivante
+
+function nextMusic() {
+
+    currentSong++;
+
+    if (currentSong >= playlist.length) {
+
+        currentSong = 0;
+        
+
+    }
+
+    musique.src = playlist[currentSong].file;
+    updateSongInfo();
+
+    playMusic();
+
+}
+
+// 9. Fonction chanson précédente
+
+function previousMusic() {
+
+    currentSong--;
+
+    if (currentSong < 0) {
+
+        currentSong = playlist.length - 1;
+
+    }
+
+    musique.src = playlist[currentSong].file;
+    updateSongInfo();
+
+    playMusic();
+
+}
+
+// 10. Événements des boutons
+
+nextButton.addEventListener("click", nextMusic);
+
+previousButton.addEventListener("click", previousMusic);
+
+const songTitle = document.querySelector("#song-title");
+const songArtist = document.querySelector("#song-artist");
+
+function updateSongInfo() {
+    songTitle.textContent = playlist[currentSong].title;
+    songArtist.textContent = playlist[currentSong].artist;
+}
+updateSongInfo();
