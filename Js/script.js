@@ -4,6 +4,10 @@ const playButton = document.querySelector(".play");
 const nextButton = document.querySelector(".next");
 const previousButton = document.querySelector(".previous");
 
+const progressBar = document.querySelector("#progress-bar");
+const currentTime = document.querySelector("#current-time");
+const duration = document.querySelector("#duration");
+
 // 2. Créer notre bibliothèque musicale
 
 const playlist = [
@@ -29,6 +33,27 @@ let currentSong = 0;
 // 4. Créer notre lecteur audio
 
 const musique = new Audio(playlist[currentSong].file);
+musique.addEventListener("loadedmetadata", function() {
+    progressBar.max = musique.duration;
+    duration.textContent = formatTime(musique.duration);
+});
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+}
+
+
+musique.addEventListener("timeupdate", function() {
+    progressBar.value = musique.currentTime;
+    currentTime.textContent = formatTime(musique.currentTime);
+});
+
+progressBar.addEventListener("input", function() {
+    musique.currentTime = progressBar.value;
+});
 
 // 5. Fonction pour lire la musique
 
