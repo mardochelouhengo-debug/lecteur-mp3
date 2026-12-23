@@ -4,6 +4,7 @@ const playButton = document.querySelector(".play");
 const nextButton = document.querySelector(".next");
 const previousButton = document.querySelector(".previous");
 const menuButton = document.querySelector(".menu");
+const shuffleButton = document.querySelector("#shuffle-button");
 const progressBar = document.querySelector("#progress-bar");
 const currentTime = document.querySelector("#current-time");
 const duration = document.querySelector("#duration");
@@ -136,6 +137,25 @@ function nextMusic() {
 
 }
 
+function shuffleMusic() {
+    // Choisir une chanson au hasard
+    let randomSong = Math.floor(Math.random() * playlist.length);
+
+    // Éviter de choisir la chanson actuelle
+    while (randomSong === currentSong && playlist.length > 1) {
+        randomSong = Math.floor(Math.random() * playlist.length);
+    }
+
+    // Changer la chanson
+    currentSong = randomSong;
+
+    musique.src = playlist[currentSong].file;
+
+    updateSongInfo();
+
+    playMusic();
+}
+
 // 9. Fonction chanson précédente
 
 function previousMusic() {
@@ -162,6 +182,7 @@ musique.addEventListener("ended", function() {
 // 10. Événements des boutons
 
 nextButton.addEventListener("click", nextMusic);
+shuffleButton.addEventListener("click", shuffleMusic);
 
 previousButton.addEventListener("click", previousMusic);
 
