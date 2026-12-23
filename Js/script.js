@@ -3,7 +3,7 @@
 const playButton = document.querySelector(".play");
 const nextButton = document.querySelector(".next");
 const previousButton = document.querySelector(".previous");
-
+const menuButton = document.querySelector(".menu");
 const progressBar = document.querySelector("#progress-bar");
 const currentTime = document.querySelector("#current-time");
 const duration = document.querySelector("#duration");
@@ -91,6 +91,14 @@ playButton.addEventListener("click", function() {
 
 });
 
+musique.addEventListener("play", function() {
+    playButton.textContent = "⏸";
+});
+
+musique.addEventListener("pause", function() {
+    playButton.textContent = "▶";
+});
+
 // 8. Fonction chanson suivante
 
 function nextMusic() {
@@ -130,6 +138,10 @@ function previousMusic() {
 
 }
 
+musique.addEventListener("ended", function() {
+    nextMusic();
+});
+
 // 10. Événements des boutons
 
 nextButton.addEventListener("click", nextMusic);
@@ -145,4 +157,44 @@ function updateSongInfo() {
     songArtist.textContent = playlist[currentSong].artist;
     coverImage.src = playlist[currentSong].cover;
 }
+
+const playlistMenu = document.querySelector("#playlist-menu");
+const songList = document.querySelector("#song-list");
+
 updateSongInfo();
+
+function displayPlaylist() {
+    songList.innerHTML = "";
+
+    playlist.forEach(function(song, index) {
+        const li = document.createElement("li");
+
+        li.textContent = song.title;
+        li.style.cursor = "pointer";
+
+        li.addEventListener("click", function() {
+            currentSong = index;
+
+            musique.src = playlist[currentSong].file;
+
+            updateSongInfo();
+
+            playMusic();
+
+            playlistMenu.style.display = "none";
+        });
+
+        songList.appendChild(li);
+    });
+}
+
+menuButton.addEventListener("click", function() {
+
+    if (playlistMenu.style.display === "block") {
+        playlistMenu.style.display = "none";
+    } else {
+        displayPlaylist();
+        playlistMenu.style.display = "block";
+    }
+
+});
