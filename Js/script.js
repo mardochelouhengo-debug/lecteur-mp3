@@ -15,15 +15,32 @@ const playlist = [
         title: "Ma première chanson",
         artist: "Artiste test",
         file: "assets/music/test.mp3.m4a",
-         cover: "assets/images/cover1.jpg.jfif"
+        cover: "assets/images/cover1.jpg.jfif"
     },
-
     {
-    title: "Ma deuxième chanson",
-    artist: "Artiste test 2",
-    file: "assets/music/test2.mp3.m4a",
-     cover: "assets/images/cover2.jpg.jfif"
-}
+        title: "Ma deuxième chanson",
+        artist: "Artiste test 2",
+        file: "assets/music/test2.mp3.m4a",
+        cover: "assets/images/cover2.jpg.jfif"
+    },
+    {
+        title: "Ma troisième chanson",
+        artist: "Artiste 3",
+        file: "assets/music/test3.mp3.m4a",
+        cover: "assets/images/cover3.jpg.jpeg"
+    },
+    {
+        title: "Ma quatrième chanson",
+        artist: "Artiste 4",
+        file: "assets/music/test4.mp3.m4a",
+        cover: "assets/images/cover4.jpg.jpeg"
+    },
+    {
+        title: "Ma cinquième chanson",
+        artist: "Artiste 5",
+        file: "assets/music/test5.mp3.m4A",
+        cover: "assets/images/cover5.jpg.jpeg"
+    }
 ];
 
 // 3. Définir la chanson actuelle
@@ -169,7 +186,13 @@ function displayPlaylist() {
     playlist.forEach(function(song, index) {
         const li = document.createElement("li");
 
-        li.textContent = song.title;
+        li.innerHTML = `
+    <strong>${song.title}</strong><br>
+    <small>${song.artist}</small>
+`;
+        if (index === currentSong) {
+        li.classList.add("active-song");
+        }
         li.style.cursor = "pointer";
 
         li.addEventListener("click", function() {
@@ -198,3 +221,35 @@ menuButton.addEventListener("click", function() {
     }
 
 });
+
+
+```javascript
+playlistMenu.addEventListener("wheel", function(event) {
+
+    event.preventDefault();
+
+    if (event.deltaY > 0) {
+        // Passer à la chanson suivante
+        currentSong++;
+
+        if (currentSong >= playlist.length) {
+            currentSong = 0;
+        }
+
+    } else {
+        // Revenir à la chanson précédente
+        currentSong--;
+
+        if (currentSong < 0) {
+            currentSong = playlist.length - 1;
+        }
+    }
+
+    // Actualiser les informations de la chanson
+    updateSongInfo();
+
+    // Actualiser la playlist
+    displayPlaylist();
+
+});
+```

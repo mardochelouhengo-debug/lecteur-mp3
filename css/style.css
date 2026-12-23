@@ -234,3 +234,32 @@ body {
     padding: 20px;
     overflow-y: auto;
 }
+
+/* CHANSON ACTUELLEMENT SÉLECTIONNÉE */
+
+#song-list li.active-song {
+    background-color: #d6eaff;
+    color: #0066cc;
+    font-weight: bold;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+/* EFFET AU PASSAGE DE LA SOURIS */
+
+#song-list li:hover {
+    background-color: #eeeeee;
+    cursor: pointer;
+}
+
+#song-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+#song-list li {
+    padding: 10px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #ddd;
+}
