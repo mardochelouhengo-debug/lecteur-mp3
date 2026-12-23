@@ -159,6 +159,10 @@ body {
     transform: translate(-50%, -50%);
 
     box-shadow: inset 2px 2px 5px #888;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    pointer-events: none;
 }
 
 /* INTERACTIONS DES BOUTONS */

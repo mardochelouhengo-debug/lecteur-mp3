@@ -4,6 +4,7 @@ const playButton = document.querySelector(".play");
 const nextButton = document.querySelector(".next");
 const previousButton = document.querySelector(".previous");
 const menuButton = document.querySelector(".menu");
+
 const shuffleButton = document.querySelector("#shuffle-button");
 const progressBar = document.querySelector("#progress-bar");
 const currentTime = document.querySelector("#current-time");
@@ -244,7 +245,7 @@ menuButton.addEventListener("click", function() {
 });
 
 
-```javascript
+
 playlistMenu.addEventListener("wheel", function(event) {
 
     event.preventDefault();
@@ -273,4 +274,5 @@ playlistMenu.addEventListener("wheel", function(event) {
     displayPlaylist();
 
 });
-```
+
+
