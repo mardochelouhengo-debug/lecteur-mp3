@@ -267,3 +267,20 @@ body {
     margin-bottom: 5px;
     border-bottom: 1px solid #ddd;
 }
+
+/* BARRE DE VOLUME */
+
+.volume-container {
+    margin-top: 12px;
+    margin-left: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+#volume {
+    width: 130px;
+    cursor: pointer;
+}

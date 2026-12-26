@@ -9,6 +9,7 @@ const shuffleButton = document.querySelector("#shuffle-button");
 const progressBar = document.querySelector("#progress-bar");
 const currentTime = document.querySelector("#current-time");
 const duration = document.querySelector("#duration");
+const volumeBar = document.querySelector("#volume");
 
 // 2. Créer notre bibliothèque musicale
 
@@ -275,4 +276,7 @@ playlistMenu.addEventListener("wheel", function(event) {
 
 });
 
-
+// Réglage du volume
+volumeBar.addEventListener("input", function() {
+    musique.volume = volumeBar.value;
+});
