@@ -28,20 +28,44 @@ header h1 {
     letter-spacing: 3px;
     color: #1e90ff;
 }
+/* BARRE DE NAVIGATION */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #1e90ff;
+}
 
 /* SECTION PRINCIPALE */
 
 main {
     flex: 1;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     text-align: center;
-    padding: 30px;
+    padding: 0;
 }
 
 .hero {
     max-width: 650px;
+     margin: 70px auto;
 }
 
 .hero h2 {
@@ -56,27 +80,33 @@ main {
 }
 .hero p {
     font-size: 18px;
-    line-height: 1.6;
-    color: #cccccc;
-    margin-bottom: 35px;
+    line-height: 1.8;
+    color: #b3B3B3;
+    margin-bottom: 40px;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* BOUTON */
 
 .start-button {
     display: inline-block;
-    background: #1687ff;
+    background: linear-gradient(90deg, #007bff, #00bfff);
     color: white;
-    padding: 16px 30px;
+    padding: 18px 35px;
     border-radius: 30px;
     text-decoration: none;
     font-weight: bold;
-    transition: 0.3s;
+    font-size: 15px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+    transition: 0.3s ease;
 }
 
 .start-button:hover {
-    background: #0066cc;
-    transform: scale(1.05);
+    transform: scale(1.07);
+    box-shadow: 0 0 30px rgba(0, 123, 255, 0.6);
 }
 
 /* PIED DE PAGE */
@@ -86,4 +116,74 @@ footer {
     padding: 20px;
     color: #999999;
     border-top: 1px solid #444;
+}
+
+/* SECTION FONCTIONNALITÉS */
+
+.features {
+    padding: 60px 30px;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 28px;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: #202020;
+    padding: 30px;
+    width: 280px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #1e90ff;
+    box-shadow: 0 0 20px rgba(30, 144, 255, 0.2);
+}
+
+.feature-card h3 {
+    margin-bottom: 15px;
+    font-size: 19px;
+    color: #1e90ff;
+}
+
+.feature-card p {
+    color: #b3b3b3;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* SECTION À PROPOS */
+
+.about {
+    padding: 70px 30px;
+    text-align: center;
+    background: #141414;
+}
+
+.about h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #1e90ff;
+    letter-spacing: 2px;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    color: #b3b3b3;
+    font-size: 16px;
+    line-height: 1.8;
 }
